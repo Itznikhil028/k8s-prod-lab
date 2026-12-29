@@ -1,5 +1,8 @@
 # Kubernetes Production Lab (k8s-prod-lab)
 
+![Kubernetes CI](https://github.com/Itznikhil028/k8s-prod-lab/actions/workflows/ci.yml/badge.svg)
+
+
 Hands-on local Kubernetes lab built with **Docker** (multi-stage builds), **kind**, and **kubectl** demonstrating production-style workload patterns.
 
 ## Architecture & Features
