@@ -27,7 +27,7 @@ jobs:
         run: docker build -t k8s-prod-lab:ci ./app
 
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: k8s-prod-lab:ci
           format: table
