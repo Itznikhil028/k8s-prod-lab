@@ -31,3 +31,9 @@ Hands-on local Kubernetes lab built with **Docker** (multi-stage builds), **kind
 - **Self-healing:** Deleted a running pod and verified the ReplicaSet automatically recreated it.
 - **Rolling updates & history:** Updated container images with zero downtime and inspected rollout revisions.
 - **Config & Secret injection:** Verified envFrom injection inside running containers with kubectl exec.
+
+### Day 10: Live HPA Auto-Scaling Drill
+- Installed `metrics-server` in `kube-system` (patched with `--kubelet-insecure-tls` for local `kind`).
+- Verified live metrics with `kubectl top nodes` and `kubectl top pods` (`2%/70%` idle).
+- Ran a `busybox:1.36` HTTP load generator against `web-app-svc`.
+- Confirmed `web-app-hpa` scaled `Deployment/web-app` from **2 -> 4 replicas** at `108%/70%` CPU, stabilizing at `30%-56%/70%`.
