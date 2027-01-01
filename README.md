@@ -37,3 +37,8 @@ Hands-on local Kubernetes lab built with **Docker** (multi-stage builds), **kind
 - Verified live metrics with `kubectl top nodes` and `kubectl top pods` (`2%/70%` idle).
 - Ran a `busybox:1.36` HTTP load generator against `web-app-svc`.
 - Confirmed `web-app-hpa` scaled `Deployment/web-app` from **2 -> 4 replicas** at `108%/70%` CPU, stabilizing at `30%-56%/70%`.
+
+### Day 11: Helm Chart Packaging
+- Packaged `web-app` into a reusable Helm v3 chart under `charts/web-app/` (`Chart.yaml`, `values.yaml`, and parameterized templates for Deployment, Service, ConfigMap, Secret, HPA, and Ingress).
+- Verified chart quality with `helm lint charts/web-app` (`0 chart(s) failed`) and `helm template`.
+- Added automated `helm lint` validation to GitHub Actions CI.

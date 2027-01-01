@@ -23,6 +23,13 @@ jobs:
               line-length: disable
               document-start: disable
 
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+
+      - name: Lint Helm chart
+        run: helm lint charts/web-app
+
       - name: Build Docker image
         run: docker build -t k8s-prod-lab:ci ./app
 
